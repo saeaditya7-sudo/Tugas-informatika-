@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>E-Voting Ketua Kelas | SMAN 2 Cimalaka</title>
+
+<style>
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:linear-gradient(135deg,#eef4ff,#f8fbff);
+    color:#17213b;
+    min-height:100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #e3e9f5;
+    box-shadow:0 5px 20px rgba(30,60,120,.06);
+}
+
+.navbar{
+    max-width:1100px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-icon{
+    width:45px;
+    height:45px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#3568f0,#6c8fff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:22px;
+    box-shadow:0 8px 18px rgba(53,104,240,.25);
+}
+
+.brand-text h3{
+    font-size:16px;
+}
+
+.brand-text span{
+    font-size:12px;
+    color:#71809a;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:13px;
+    color:#3c4c69;
+}
+
+.status-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#27c76f;
+    box-shadow:0 0 0 5px rgba(39,199,111,.12);
+}
+
+/* =========================
+   PAGE
+========================= */
+.page{
+    display:none;
+    min-height:calc(100vh - 75px);
+}
+
+.page.active{
+    display:block;
+    animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container{
+    max-width:1050px;
+    margin:auto;
+    padding:45px 20px;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:40px;
+    align-items:center;
+    min-height:600px;
+}
+
+.hero-content h1{
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.02;
+    letter-spacing:-3px;
+    margin-bottom:22px;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,#2757d9,#638aff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero-content p{
+    color:#63718a;
+    font-size:18px;
+    line-height:1.7;
+    max-width:620px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:13px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+    border-radius:13px;
+    padding:15px 24px;
+    font-size:16px;
+    font-weight:700;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#315fdc,#527cf1);
+    color:white;
+    box-shadow:0 10px 25px rgba(49,95,220,.25);
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 30px rgba(49,95,220,.32);
+}
+
+.btn-secondary{
+    background:white;
+    color:#315fdc;
+    border:1px solid #dce4f3;
+}
+
+.btn-secondary:hover{
+    transform:translateY(-3px);
+    background:#f5f8ff;
+}
+
+/* =========================
+   HERO CARD
+========================= */
+.hero-card{
+    position:relative;
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 25px 70px rgba(35,70,140,.14);
+    overflow:hidden;
+}
+
+.hero-card::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:#dfe8ff;
+    top:-70px;
+    right:-70px;
+}
+
+.vote-icon{
+    width:110px;
+    height:110px;
+    margin:auto;
+    border-radius:30px;
+    background:linear-gradient(135deg,#e5edff,#f4f7ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    position:relative;
+}
+
+.hero-card h2{
+    text-align:center;
+    margin-top:22px;
+    font-size:26px;
+}
+
+.hero-card p{
+    text-align:center;
+    color:#71809a;
+    line-height:1.6;
+    margin-top:10px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:25px;
+}
+
+.stat{
+    background:#f5f8ff;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+}
+
+.stat strong{
+    display:block;
+    font-size:22px;
+    color:#315fdc;
+}
+
+.stat span{
+    font-size:11px;
+    color:#71809a;
+}
+
+/* =========================
+   STEPS
+========================= */
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:35px;
+}
+
+.step{
+    background:white;
+    border:1px solid #e1e7f2;
+    padding:20px;
+    border-radius:18px;
+    transition:.25s;
+}
+
+.step:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(35,70,140,.08);
+}
+
+.step-number{
+    width:36px;
+    height:36px;
+    border-radius:11px;
+    background:#e9efff;
+    color:#315fdc;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    margin-bottom:13px;
+}
+
+.step h3{
+    font-size:15px;
+    margin-bottom:6px;
+}
+
+.step p{
+    font-size:12px;
+    color:#71809a;
+    line-height:1.5;
+}
+
+/* =========================
+   CONTENT CARD
+========================= */
+.content-card{
+    background:white;
+    border-radius:28px;
+    padding:35px;
+    box-shadow:0 15px 45px rgba(35,70,140,.09);
+}
+
+.page-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.page-title .icon{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.page-title h1{
+    font-size:35px;
+    margin-bottom:8px;
+}
+
+.page-title p{
+    color:#71809a;
+}
+
+/* =========================
+   FORM
+========================= */
+.form-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:18px;
+}
+
+.form-group label{
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #dce4f0;
+    outline:none;
+    font-size:15px;
+    transition:.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#4e74df;
+    box-shadow:0 0 0 4px rgba(78,116,223,.1);
+}
+
+.form-button{
+    margin-top:25px;
+}
+
+/* =========================
+   KANDIDAT
+========================= */
+.candidates{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.candidate{
+    position:relative;
+    background:white;
+    border:2px solid #e5eaf3;
+    border-radius:22px;
+    padding:18px;
+    transition:.3s;
+    overflow:hidden;
+}
+
+.candidate:hover{
+    transform:translateY(-8px);
+    border-color:#7896ed;
+    box-shadow:0 18px 35px rgba(35,70,140,.12);
+}
+
+.number{
+    position:absolute;
+    top:15px;
+    left:15px;
+    width:35px;
+    height:35px;
+    border-radius:11px;
+    background:#315fdc;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    z-index:2;
+}
+
+.photo{
+    width:145px;
+    height:145px;
+    margin:5px auto 18px;
+    border-radius:50%;
+    padding:5px;
+    background:linear-gradient(135deg,#3568ef,#91a9ff);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid white;
+}
+
+.candidate h2{
+    font-size:21px;
+    text-align:center;
+    margin-bottom:12px;
+}
+
+.candidate-info{
+    background:#f6f8fd;
+    border-radius:14px;
+    padding:15px;
+    min-height:160px;
+}
+
+.candidate-info p{
+    font-size:12px;
+    color:#66758c;
+    line-height:1.55;
+    margin-bottom:8px;
+}
+
+.choose{
+    width:100%;
+    margin-top:15px;
+    padding:13px;
+    border:none;
+    border-radius:11px;
+    background:#315fdc;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.choose:hover{
+    background:#244fc9;
+    transform:scale(1.02);
+}
+
+/* =========================
+   CONFIRMATION
+========================= */
+.confirm-box{
+    max-width:550px;
+    margin:25px auto;
+    background:linear-gradient(135deg,#eef4ff,#f7f9ff);
+    border:1px solid #d7e1fa;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+}
+
+.confirm-avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#dce7ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:42px;
+}
+
+.confirm-box h2{
+    color:#315fdc;
+    margin:15px 0 8px;
+}
+
+.confirm-box p{
+    color:#71809a;
+    font-size:14px;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+.success-icon{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:#e2f8ec;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    margin:auto;
+}
+
+.success-title{
+    text-align:center;
+    margin-top:22px;
+}
+
+.success-title h1{
+    font-size:40px;
+}
+
+.success-title p{
+    color:#71809a;
+    line-height:1.6;
+}
+
+/* =========================
+   HASIL
+========================= */
+.results{
+    max-width:650px;
+    margin:35px auto;
+}
+
+.result-row{
+    margin-bottom:22px;
+}
+
+.result-top{
+    display:flex;
+    justify-content:space-between;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.result-bar{
+    height:15px;
+    background:#e7ebf3;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.result-fill{
+    height:100%;
+    width:0;
+    border-radius:30px;
+    background:linear-gradient(90deg,#315fdc,#7896ed);
+    transition:width 1s ease;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    text-align:center;
+    padding:25px;
+    color:#7b879c;
+    font-size:12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:800px){
+    .hero{
+        grid-template-columns:1fr;
+    }
+    .hero-content{
+        text-align:center;
+    }
+    .hero-content p{
+        margin:auto;
+    }
+    .hero-buttons{
+        justify-content:center;
+    }
+    .steps{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .candidates{
+        grid-template-columns:1fr;
+    }
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:500px){
+    .navbar{
+        padding:12px 15px;
+    }
+    .status{
+        display:none;
+    }
+    .container{
+        padding:25px 13px;
+    }
+    .hero{
+        min-height:auto;
+    }
+    .hero-content h1{
+        font-size:43px;
+        letter-spacing:-2px;
+    }
+    .content-card{
+        padding:22px 16px;
+    }
+    .steps{
+        grid-template-columns:1fr;
+    }
+    .stats{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+   HEADER
+========================= -->
+<header>
+<div class="navbar">
+<div class="brand">
+<div class="brand-icon">🗳️</div>
+<div class="brand-text">
+<h3>E-Voting Ketua Kelas</h3>
+<span>SMAN 2 Cimalaka</span>
+</div>
+</div>
+<div class="status">
+<div class="status-dot"></div>
+Voting Dibuka
+</div>
+</div>
+</header>
+
+<!-- =========================
+   HALAMAN UTAMA
+========================= -->
+<section id="home" class="page active">
+<div class="container">
+<div class="hero">
+<div class="hero-content">
+<p style="color:#315fdc;font-weight:bold;margin-bottom:15px;">
+PEMILIHAN KETUA KELAS 2026
+</p>
+<h1>
+Pilih Pemimpin<br>
+<span class="gradient-text">Kelasmu.</span>
+</h1>
+<p>
+Satu suara dari kamu sangat berarti. Pilih kandidat yang menurutmu paling mampu membawa kelas menjadi lebih kompak, disiplin, dan berprestasi.
+</p>
+<div class="hero-buttons">
+<button class="btn btn-primary" onclick="showPage('data')">🗳️ Mulai Voting</button>
+<button class="btn btn-secondary" onclick="showInfo()">ℹ️ Cara Voting</button>
+</div>
+<div id="info" style="display:none;margin-top:20px;background:white;border:1px solid #dfe6f3;padding:18px;border-radius:15px;color:#68768d;line-height:1.6;">
+<b>Cara Voting:</b><br>
+1. Isi data pemilih.<br>
+2. Lihat profil kandidat (Foto & Visi Misi).<br>
+3. Pilih satu kandidat.<br>
+4. Periksa pilihan.<br>
+5. Klik konfirmasi.
+</div>
+</div>
+
+<div class="hero-card">
+<div class="vote-icon">🗳️</div>
+<h2>Demokrasi Dimulai dari Kelas</h2>
+<p>Gunakan hak pilihmu dengan jujur, bertanggung jawab, dan tanpa paksaan.</p>
+<div class="stats">
+<div class="stat">
+<strong>03</strong>
+<span>Kandidat</span>
+</div>
+<div class="stat">
+<strong>01</strong>
+<span>Pilihan</span>
+</div>
+<div class="stat">
+<strong>100%</strong>
+<span>Jujur</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="steps">
+<div class="step">
+<div class="step-number">01</div>
+<h3>Data Pemilih</h3>
+<p>Isi nama, kelas, dan nomor absen.</p>
+</div>
+<div class="step">
+<div class="step-number">02</div>
+<h3>Pilih Kandidat</h3>
+<p>Kenali foto, visi, dan misi setiap calon.</p>
+</div>
+<div class="step">
+<div class="step-number">03</div>
+<h3>Konfirmasi</h3>
+<p>Periksa kembali pilihanmu.</p>
+</div>
+<div class="step">
+<div class="step-number">04</div>
+<h3>Selesai</h3>
+<p>Suaramu berhasil tercatat.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =========================
+   DATA PEMILIH
+========================= -->
+<section id="data" class="page">
+<div class="container">
+<div class="content-card">
+<div class="page-title">
+<div class="icon">👤</div>
+<h1>Data Pemilih</h1>
+<p>Isi data dengan benar sebelum memilih.</p>
+</div>
+<div class="form-grid">
+<div class="form-group">
+<label>Nama Lengkap</label>
+<input id="nama" type="text" placeholder="Contoh: Muhammad Aditya">
+</div>
+<div class="form-group">
+<label>Kelas</label>
+<select id="kelas">
+<option value="">Pilih kelas</option>
+<option>XII A</option>
+<option>XII B</option>
+<option>XII C</option>
+<option>XII D</option>
+<option>XII E</option>
+<option>XII F</option>
+</select>
+</div>
+<div class="form-group">
+<label>No. Absen</label>
+<input id="absen" type="number" placeholder="01">
+</div>
+</div>
+<div class="form-button">
+<button class="btn btn-primary" style="width:100%" onclick="lanjutKandidat()">Lanjut ke Kandidat →</button>
+</div>
+<br>
+<button class="btn btn-secondary" onclick="showPage('home')" style="border:none; background:none; color:#315fdc; font-weight:600; cursor:pointer;">← Kembali ke Beranda</button>
+</div>
+</div>
+</section>
+
+<!-- =========================
+   KANDIDAT
+========================= -->
+<section id="kandidat" class="page">
+<div class="container">
+<div class="content-card">
+<div class="page-title">
+<div class="icon">👥</div>
+<h1>Kandidat Ketua Kelas</h1>
+<p id="sapaan"></p>
+</div>
+
+<!-- CONTAINER DAFTAR KANDIDAT DINAMIS -->
+<div class="candidates" id="daftarKandidat"></div>
+
+<br>
+<button class="btn btn-secondary" onclick="showPage('data')" style="border:none; background:none; color:#315fdc; font-weight:600; cursor:pointer;">← Kembali ke Data Pemilih</button>
+</div>
+</div>
+</section>
+
+<!-- =========================
+   KONFIRMASI
+========================= -->
+<section id="konfirmasi" class="page">
+<div class="container">
+<div class="content-card">
+<div class="page-title">
+<div class="icon">🗳️</div>
+<h1>Konfirmasi Pilihan</h1>
+<p>Pastikan pilihanmu sudah benar.</p>
+</div>
+<div class="confirm-box">
+<div class="confirm-avatar">👤</div>
+<p>Kamu memilih:</p>
+<h2 id="namaPilihan"></h2>
+<p id="dataPemilih"></p>
+</div>
+<button class="btn btn-primary" style="width:100%" onclick="kirimSuara()">✓ Konfirmasi & Kirim Suara</button>
+<br><br>
+<button class="btn btn-secondary" onclick="showPage('kandidat')" style="border:none; background:none; color:#315fdc; font-weight:600; cursor:pointer; width:100%;">← Ubah Pilihan</button>
+</div>
+</div>
+</section>
+
+<!-- =========================
+   VOTING BERHASIL
+========================= -->
+<section id="berhasil" class="page">
+<div class="container">
+<div class="content-card">
+<div class="success-icon">✓</div>
+<div class="success-title">
+<h1>Voting Berhasil!</h1>
+<p>Terima kasih, <b id="namaAkhir"></b>.<br>Suaramu telah berhasil dicatat dalam sistem.</p>
+</div>
+<div class="results">
+<h2>📊 Hasil Sementara</h2>
+<div class="result-row">
+<div class="result-top">
+<span id="labelKandidat0">Raka Pratama</span>
+<span id="suara0">0 suara</span>
+</div>
+<div class="result-bar">
+<div class="result-fill" id="bar0"></div>
+</div>
+</div>
+
+<div class="result-row">
+<div class="result-top">
+<span id="labelKandidat1">Nadira Putri</span>
+<span id="suara1">0 suara</span>
+</div>
+<div class="result-bar">
+<div class="result-fill" id="bar1"></div>
+</div>
+</div>
+
+<div class="result-row">
+<div class="result-top">
+<span id="labelKandidat2">Dimas Alfarizi</span>
+<span id="suara2">0 suara</span>
+</div>
+<div class="result-bar">
+<div class="result-fill" id="bar2"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =========================
+   FOOTER
+========================= -->
+<footer>
+© 2026 E-Voting Ketua Kelas<br>
+SMAN 2 Cimalaka
+</footer>
+
+<script>
+/* ==========================================
+   DATA KANDIDAT, FOTO, VISI & MISI
+   (Anda dapat mengubah atau menambah data di sini)
+========================================== */
+const dataKandidat = [
+    {
+        nama: "Raka Pratama",
+        foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80",
+        visi: "Menjadikan kelas yang solid, berprestasi, dan berakhlak mulia.",
+        misi: "• Meningkatkan kebersamaan<br>• Mendorong prestasi<br>• Meningkatkan komunikasi"
+    },
+    {
+        nama: "Nadira Putri",
+        foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80",
+        visi: "Mewujudkan kelas yang nyaman, berbudaya, dan berprestasi.",
+        misi: "• Menciptakan suasana nyaman<br>• Mengembangkan kreativitas<br>• Menjadi teladan"
+    },
+    {
+        nama: "Dimas Alfarizi",
+        foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80",
+        visi: "Membangun kelas yang disiplin, kreatif, dan berdaya saing.",
+        misi: "• Meningkatkan kedisiplinan<br>• Kegiatan positif<br>• Membuat inovasi kelas"
+    }
+];
+
+let pilihan = -1;
+
+let suara = JSON.parse(
+    localStorage.getItem("suaraKetuaKelas") || "[0,0,0]"
+);
+
+// Render otomatis kartu kandidat ke halaman HTML
+function renderKandidat() {
+    const container = document.getElementById("daftarKandidat");
+    container.innerHTML = "";
+
+    dataKandidat.forEach((k, index) => {
+        container.innerHTML += `
+            <div class="candidate">
+                <div class="number">0${index + 1}</div>
+                <div class="photo">
+                    <img src="${k.foto}" alt="${k.nama}">
+                </div>
+                <h2>${k.nama}</h2>
+                <div class="candidate-info">
+                    <p><b>Visi</b><br>${k.visi}</p>
+                    <p><b>Misi</b><br>${k.misi}</p>
+                </div>
+                <button class="choose" onclick="pilihKandidat(${index})">Pilih ${k.nama.split(' ')[0]}</button>
+            </div>
+        `;
+        
+        // Update label nama pada hasil akhir juga
+        if(document.getElementById("labelKandidat" + index)){
+            document.getElementById("labelKandidat" + index).innerText = k.nama;
+        }
+    });
+}
+
+// Panggil fungsi render saat script dimuat
+renderKandidat();
+
+/* ==========================================
+   PINDAH HALAMAN
+========================================== */
+function showPage(id){
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+/* ==========================================
+   TOMBOL CARA VOTING
+========================================== */
+function showInfo(){
+    const info = document.getElementById("info");
+    if(info.style.display === "none"){
+        info.style.display = "block";
+    } else {
+        info.style.display = "none";
+    }
+}
+
+/* ==========================================
+   DATA PEMILIH
+========================================== */
+function lanjutKandidat(){
+    const nama = document.getElementById("nama").value.trim();
+    const kelas = document.getElementById("kelas").value;
+    const absen = document.getElementById("absen").value;
+
+    if(!nama || !kelas || !absen){
+        alert("⚠️ Silakan lengkapi semua data pemilih.");
+        return;
+    }
+
+    localStorage.setItem("namaPemilih", nama);
+    localStorage.setItem("kelasPemilih", kelas);
+    localStorage.setItem("absenPemilih", absen);
+
+    document.getElementById("sapaan").innerHTML =
+        "Halo <b>" + nama + "</b> 👋<br>" +
+        "Silakan pilih satu kandidat yang menurutmu terbaik.";
+
+    showPage("kandidat");
+}
+
+/* ==========================================
+   PILIH KANDIDAT
+========================================== */
+function pilihKandidat(nomor){
+    pilihan = nomor;
+
+    const nama = localStorage.getItem("namaPemilih");
+    const kelas = localStorage.getItem("kelasPemilih");
+    const absen = localStorage.getItem("absenPemilih");
+
+    document.getElementById("namaPilihan").innerText = dataKandidat[nomor].nama;
+    document.getElementById("dataPemilih").innerText =
+        "Pemilih: " + nama + " • " + kelas + " • Absen " + absen;
+
+    showPage("konfirmasi");
+}
+
+/* ==========================================
+   KIRIM SUARA
+========================================== */
+function kirimSuara(){
+    if(pilihan < 0){
+        alert("Silakan pilih kandidat terlebih dahulu.");
+        return;
+    }
+
+    const nama = localStorage.getItem("namaPemilih");
+
+    suara[pilihan]++;
+
+    localStorage.setItem("suaraKetuaKelas", JSON.stringify(suara));
+
+    document.getElementById("namaAkhir").innerText = nama;
+
+    tampilkanHasil();
+
+    showPage("berhasil");
+}
+
+/* ==========================================
+   HASIL VOTING
+========================================== */
+function tampilkanHasil(){
+    const total = suara[0] + suara[1] + suara[2];
+
+    for(let i = 0; i < 3; i++){
+        document.getElementById("suara" + i).innerText = suara[i] + " suara";
+
+        let persen = total === 0 ? 0 : (suara[i] / total) * 100;
+
+        setTimeout(() => {
+            document.getElementById("bar" + i).style.width = persen + "%";
+        }, 200);
+    }
+}
+</script>
+
+</body>
+</html>
